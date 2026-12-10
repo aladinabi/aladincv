@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ala Uddin (Aladin) — Software Development &amp; IT · aladinabi.cv</title>
+  <meta name="description" content="Personal CV and portfolio of Ala Uddin (Aladin · @aladinxbro) — Software Development &amp; IT Student, Automation Builder, and Open-Source Enthusiast." />
+
+  <!-- Google Fonts: Plus Jakarta Sans, Instrument Serif, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+            serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            obsidian: '#09090b',
+            surface: '#111113',
+            alabaster: '#fafaf9',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Base smooth transitions for theme switching */
+    html {
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    /* Ambient Hero Spotlight */
+    .hero-spotlight {
+      background: radial-gradient(
+        60% 50% at 50% 0%,
+        rgba(16, 185, 129, 0.11) 0%,
+        rgba(99, 102, 241, 0.06) 45%,
+        transparent 100%
+      );
+    }
+
+    html:not(.dark) .hero-spotlight {
+      background: radial-gradient(
+        60% 50% at 50% 0%,
+        rgba(16, 185, 129, 0.09) 0%,
+        rgba(99, 102, 241, 0.05) 45%,
+        transparent 100%
+      );
+    }
+
+    /* Subtle Hairline Card Styling */
+    .bento-card {
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.25s ease,
+                  box-shadow 0.25s ease,
+                  background-color 0.25s ease;
+    }
+
+    .bento-card:hover {
+      transform: translateY(-2px);
+    }
+
+    /* Scroll Reveal Animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Pulsing Status Dot */
+    @keyframes pulse-ring {
+      0% { transform: scale(0.85); opacity: 0.75; }
+      70% { transform: scale(2.1); opacity: 0; }
+      100% { transform: scale(2.1); opacity: 0; }
+    }
+
+    .status-pulse::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      background-color: #10b981;
+      animation: pulse-ring 2.2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+    }
+
+    /* Floating Toast Animation */
+    #toast {
+      transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* =====================================================================
+       DEDICATED ATS-FRIENDLY PRINT / PDF RESUME STYLESHEET
+       Formats the page into a crisp, ink-friendly white-background CV
+       ===================================================================== */
+    @media print {
+      @page {
+        margin: 0.55in 0.65in;
+        size: auto;
+      }
+
+      html,
+      body {
+        background: #ffffff !important;
+        color: #111827 !important;
+        font-size: 10.5pt !important;
+        line-height: 1.45 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      /* Hide interactive UI elements, navbar, buttons, ambient glows, and toast */
+      .no-print,
+      nav,
+      #toast,
+      .hero-spotlight {
+        display: none !important;
+      }
+
+      /* Reveal all sections immediately */
+      .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+
+      /* Reset container spacing for compact 1-2 page layout */
+      main {
+        max-width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+
+      section {
+        margin-top: 1.25rem !important;
+        margin-bottom: 1.25rem !important;
+        padding-top: 0 !important;
+        padding-bottom: 0 !important;
+        page-break-inside: avoid;
+      }
+
+      /* Flatten dark cards into clean white bordered blocks */
+      .bento-card,
+      .print-flat {
+        background: #ffffff !important;
+        border: 1px solid #d1d5db !important;
+        box-shadow: none !important;
+        color: #111827 !important;
+        transform: none !important;
+        padding: 0.85rem !important;
+      }
+
+      /* Ensure all text is high-contrast dark ink */
+      h1, h2, h3, h4, p, span, li, a {
+        color: #111827 !important;
+      }
+
+      .text-muted-print {
+        color: #4b5563 !important;
+      }
+
+      /* Clean skill pills for print */
+      .skill-pill {
+        background: #f3f4f6 !important;
+        border: 1px solid #d1d5db !important;
+        color: #111827 !important;
+        padding: 2px 8px !important;
+        font-size: 8.5pt !important;
+      }
+
+      /* Print-only contact header bar */
+      .print-only {
+        display: flex !important;
+      }
+
+      footer {
+        border-top: 1px solid #d1d5db !important;
+        margin-top: 1.25rem !important;
+        padding-top: 0.75rem !important;
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-alabaster text-zinc-900 dark:bg-obsidian dark:text-[#fafafa] font-sans antialiased selection:bg-emerald-500/20 selection:text-emerald-600 dark:selection:text-emerald-300 overflow-x-hidden">
+
+  <!-- Ambient Hero Spotlight Background -->
+  <div class="hero-spotlight pointer-events-none fixed inset-x-0 top-0 h-[520px] -z-10" aria-hidden="true"></div>
+
+  <!-- =====================================================================
+       STICKY MINIMAL NAVBAR
+       ===================================================================== -->
+  <nav class="no-print sticky top-0 z-40 border-b border-zinc-200/80 dark:border-white/[0.08] bg-alabaster/80 dark:bg-obsidian/80 backdrop-blur-md">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <!-- Brand Mark -->
+      <a href="#top" class="flex items-center gap-2 group focus:outline-none">
+        <span class="w-2 h-2 rounded-full bg-emerald-500 group-hover:scale-125 transition-transform"></span>
+        <span class="font-mono text-sm font-medium tracking-tight text-zinc-900 dark:text-zinc-100">
+          aladinabi<span class="text-emerald-600 dark:text-emerald-400">.cv</span>
+        </span>
+      </a>
+
+      <!-- Quick Section Links (Desktop) -->
+      <div class="hidden md:flex items-center gap-7 text-sm text-zinc-600 dark:text-zinc-400">
+        <a href="#about" class="hover:text-zinc-900 dark:hover:text-white transition-colors">About</a>
+        <a href="#skills" class="hover:text-zinc-900 dark:hover:text-white transition-colors">Skills</a>
+        <a href="#projects" class="hover:text-zinc-900 dark:hover:text-white transition-colors">Projects</a>
+        <a href="#education" class="hover:text-zinc-900 dark:hover:text-white transition-colors">Education</a>
+      </div>
+
+      <!-- Right Controls: Theme Toggle & Print PDF -->
+      <div class="flex items-center gap-2 sm:gap-2.5">
+        <button
+          id="theme-toggle"
+          type="button"
+          aria-label="Toggle Dark or Light Mode"
+          class="p-2.5 rounded-xl border border-zinc-200 dark:border-white/[0.08] bg-white dark:bg-surface text-zinc-700 dark:text-zinc-300 hover:border-zinc-300 dark:hover:border-white/20 transition-colors"
+        >
+          <!-- Sun Icon (shown in Dark Mode) -->
+          <svg id="icon-sun" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"></path>
+          </svg>
+          <!-- Moon Icon (shown in Light Mode) -->
+          <svg id="icon-moon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          onclick="window.print()"
+          class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-zinc-900 text-white dark:bg-white dark:text-zinc-950 hover:opacity-90 transition-opacity"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6v-8z"></path>
+          </svg>
+          <span>Print / PDF</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- =====================================================================
+       MAIN CONTENT CONTAINER
+       ===================================================================== -->
+  <main id="top" class="max-w-5xl mx-auto px-4 sm:px-6 pt-12 sm:pt-20 pb-20">
+
+    <!-- ===================================================================
+         1. HERO SECTION
+         =================================================================== -->
+    <section class="reveal visible pb-12 sm:pb-16 border-b border-zinc-200/80 dark:border-white/[0.08]">
+      <!-- Live Availability Pill -->
+      <div class="no-print inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-emerald-500/25 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 text-xs font-medium mb-6">
+        <span class="relative flex h-2 w-2 status-pulse">
+          <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+        </span>
+        <span>Available for IT &amp; Dev Opportunities</span>
+      </div>
+
+      <!-- Display Name & Handle -->
+      <div class="flex flex-col sm:flex-row sm:items-baseline gap-2 sm:gap-4">
+        <h1 class="font-serif text-5xl sm:text-7xl tracking-tight text-zinc-950 dark:text-white leading-[1.05]">
+          Ala Uddin
+        </h1>
+        <span class="font-mono text-sm sm:text-base text-zinc-500 dark:text-zinc-400">
+          (Aladin · @aladinxbro)
+        </span>
+      </div>
+
+      <!-- Crisp Tagline -->
+      <p class="mt-4 sm:mt-5 text-lg sm:text-xl text-zinc-600 dark:text-zinc-300 max-w-2xl leading-relaxed font-normal">
+        Software Development &amp; IT Student · Automation Builder · Open-Source Enthusiast
+      </p>
+
+      <!-- Meta Row: Location, Domain, & Print-Only Contact -->
+      <div class="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-xs sm:text-sm text-zinc-500 dark:text-zinc-400 text-muted-print">
+        <span class="inline-flex items-center gap-1.5">
+          <svg class="w-4 h-4 text-emerald-600 dark:text-emerald-400" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-7-5.686-7-11a7 7 0 1114 0c0 5.314-7 11-7 11z"></path>
+            <circle cx="12" cy="10" r="2.5"></circle>
+          </svg>
+          Bangladesh
+        </span>
+        <span class="text-zinc-300 dark:text-zinc-700">/</span>
+        <span class="inline-flex items-center gap-1.5">
+          <svg class="w-4 h-4 text-indigo-500 dark:text-indigo-400" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path stroke-linecap="round" d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 000 18M12 3a14 14 0 010 18"></path>
+          </svg>
+          aladinabi.cv
+        </span>
+        <span class="print-only hidden text-zinc-400">/</span>
+        <span class="print-only hidden">contact@aladinabi.cv</span>
+        <span class="print-only hidden text-zinc-400">/</span>
+        <span class="print-only hidden">github.com/aladinxbro</span>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="no-print mt-8 flex flex-wrap items-center gap-3">
+        <!-- Copy Email Button -->
+        <button
+          id="copy-email-btn"
+          type="button"
+          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium bg-zinc-900 text-white dark:bg-white dark:text-zinc-950 hover:opacity-90 active:scale-[0.98] transition-all shadow-sm"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+            <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"></path>
+          </svg>
+          <span>Copy Email</span>
+        </button>
+
+        <!-- View Projects -->
+        <a
+          href="#projects"
+          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium border border-zinc-200 dark:border-white/[0.1] bg-white dark:bg-surface text-zinc-800 dark:text-zinc-200 hover:border-zinc-300 dark:hover:border-white/25 transition-colors"
+        >
+          <span>View Projects</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14m0 0l-5-5m5 5l5-5"></path>
+          </svg>
+        </a>
+
+        <!-- Download PDF CV -->
+        <button
+          type="button"
+          onclick="window.print()"
+          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium border border-zinc-200 dark:border-white/[0.1] bg-transparent text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-white/[0.05] transition-colors"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"></path>
+          </svg>
+          <span>Download PDF CV</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         2. BENTO GRID ABOUT & HIGHLIGHTS SECTION
+         =================================================================== -->
+    <section id="about" class="reveal pt-14 sm:pt-16">
+      <div class="flex items-center justify-between mb-6">
+        <h2 class="font-serif text-3xl sm:text-4xl text-zinc-950 dark:text-white tracking-tight">
+          About &amp; Focus
+        </h2>
+        <span class="font-mono text-xs uppercase tracking-widest text-zinc-400 dark:text-zinc-500">01 / Profile</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+        <!-- Main Summary Card -->
+        <div class="bento-card md:col-span-7 rounded-2xl p-6 sm:p-7 bg-white dark:bg-surface border border-zinc-200/80 dark:border-white/[0.08] flex flex-col justify-between">
+          <div>
+            <p class="font-mono text-xs uppercase tracking-wider text-emerald-600 dark:text-emerald-400 mb-3">
+              Professional Summary
+            </p>
+            <p class="text-zinc-700 dark:text-zinc-300 text-sm sm:text-base leading-relaxed">
+              I am a detail-oriented Software Development and IT student passionate about building lightweight web applications, automating repetitive workflows with AI and bots, and troubleshooting Linux &amp; Android systems.
+            </p>
+            <p class="mt-3.5 text-zinc-600 dark:text-zinc-400 text-sm sm:text-base leading-relaxed">
+              As an advocate for the open-source (FOSS) ecosystem, I focus on clean, privacy-respecting tools and mobile-first development pipelines that turn complex technical tasks into reliable, everyday utilities.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-zinc-100 dark:border-white/[0.06] flex items-center justify-between font-mono text-xs text-zinc-500 dark:text-zinc-400">
+            <span>Status: Open to Collaborations</span>
+            <span class="text-emerald-600 dark:text-emerald-400">UTC+6</span>
+          </div>
+        </div>
+
+        <!-- Right Column: 3 Highlight Focus Cards -->
+        <div class="md:col-span-5 grid grid-cols-1 gap-4">
+          <!-- Focus 1 -->
+          <div class="bento-card rounded-2xl p-5 bg-white dark:bg-surface border border-zinc-200/80 dark:border-white/[0.08] flex items-start gap-4">
+            <div class="p-2.5 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M16 18l6-6-6-6M8 6l-6 6 6 6"></path>
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-sm font-semibold text-zinc-900 dark:text-white">Web &amp; Bots</h3>
+              <p class="mt-1 text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                Responsive frontends, Telegram automation bots, and modern API integrations.
+              </p>
+            </div>
+          </div>
+
+          <!-- Focus 2 -->
+          <div class="bento-card rounded-2xl p-5 bg-white dark:bg-surface border border-zinc-200/80 dark:border-white/[0.08] flex items-start gap-4">
+            <div class="p-2.5 rounded-xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M7 9l3 3-3 3m5 0h5"></path>
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-sm font-semibold text-zinc-900 dark:text-white">Systems &amp; FOSS</h3>
+              <p class="mt-1 text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                Linux/Termux environments, Android diagnostics, and open-source software curation.
+              </p>
+            </div>
+          </div>
+
+          <!-- Focus 3 -->
+          <div class="bento-card rounded-2xl p-5 bg-white dark:bg-surface border border-zinc-200/80 dark:border-white/[0.08] flex items-start gap-4">
+            <div class="p-2.5 rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400 shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l1.9 5.8h6.1l-4.9 3.6 1.9 5.8L12 14.6l-5 3.6 1.9-5.8L4 8.8h6.1L12 3z"></path>
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-sm font-semibold text-zinc-900 dark:text-white">UI/UX Craft</h3>
+              <p class="mt-1 text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                Minimalist interfaces, editorial typography, and fast, accessible user experiences.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         3. TECHNICAL SKILLS SECTION
+         =================================================================== -->
+    <section id="skills" class="reveal pt-14 sm:pt-16">
+      <div class="flex items-center justify-between mb-6">
+        <h2 class="font-serif text-3xl sm:text-4xl text-zinc-950 dark:text-white tracking-tight">
+          Technical Skills
+        </h2>
+        <span class="font-mono text-xs uppercase tracking-widest text-zinc-400 dark:text-zinc-500">02 / Stack</span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <!-- Category 1 -->
+        <div class="bento-card rounded-2xl p-5 sm:p-6 bg-white dark:bg-surface border border-zinc-200/80 dark:border-white/[0.08]">
+          <h3 class="font-mono text-xs uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-3.5">
+            Web &amp; App Development
+          </h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="skill-pill px-3 py-1 rounded-lg text-xs font-medium bg-zinc-100 dark:bg-white/[0.05] text-zinc-800 dark:text-zinc-200 border border-zinc-200/80 dark:border-white/[0.07]">HTML5</span>
+            <span class="skill-pill px-3 py-1 rounded-lg text-xs font-medium bg-zinc-100 dark:bg-white/[0.05] text-zinc-800 dark:text-zinc-200 border border-zinc-200/80 dark:border-white/[0.07]">CSS3</span>
+            <span class="skill-pill px-3 py-1 rounded-lg text-xs font-medium bg-zinc-100 dark:bg-white/[0.05] text-zinc-800 dark:text-zinc-200 border border-zinc-200/80 dark:border-white/[0.07]">JavaScript</span>
+            <span class="skill-pill px-3 py-1 rounded-lg text-xs font-medium bg-zinc-100 dark:bg-white/[0.05] text-zinc-800 dark:text-zinc-200 border border-zinc-200/80 dark:border-white/[0.07]">React</span>
+            <span class="skill-pill px-3 py-1 rounded-lg text-xs font-medium bg-zinc-100 dark:bg-white/[0.05] text-zinc-800 dark:text-zinc-200 border border-zinc-200/80 dark:border-white/[0.07]">Flutter</span>
+          </div>
+        </div>
+
+        <!-- Category 2 -->
+        <div class="bento-card rounded-2xl p-5 sm:p-6 bg-white dark:bg-surface border border-zinc-200/80 dark:border-white/[0.08]">
+          <h3 class="font-mono text-xs uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-3.5">
+            AI &amp; Automation
+          </h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="skill-pill px-3 py-1 rounded-lg text-xs font-medium bg-zinc-100 dark:bg-white/[0.05] text-zinc-800 dark:text-zinc-200 border border-zinc-200/80 dark:border-white/[0.07]">Telegram Bots</span>
+            <span class="skill-pill px-3 py-1 rounded-lg text-xs font-medium bg-zinc-100 dark:bg-white/[0.05] text-zinc-800 dark:text-zinc-200 border border-zinc-200/80 dark:border-white/[0.07]">AI Workflows</span>
+            <span class="skill-pill px-3 py-1 rounded-lg text-xs font-medium bg-zinc-100 dark:bg-white/[0.05] text-zinc-800 dark:text-zinc-200 border border-zinc-200/80 dark:border-white/[0.07]">Prompt Engineering</span>
+            <span class="skill-pill px-3 py-1 rounded-lg text-xs font-medium bg-zinc-100 dark:bg-white/[0.05] text-zinc-800 dark:text-zinc-200 border border-zinc-200/80 dark:border-white/[0.07]">API Integration</span>
+          </div>
+        </div>
+
+        <!-- Category 3 -->
+        <div class="bento-card rounded-2xl p-5 sm:p-6 bg-white dark:bg-surface border border-zinc-200/80 dark:border-white/[0.08]">
+          <h3 class="font-mono text-xs uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-3.5">
+            Systems &amp; Environments
+          </h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="skill-pill px-3 py-1 rounded-lg text-xs font-medium bg-zinc-100 dark:bg-white/[0.05] text-zinc-800 dark:text-zinc-200 border border-zinc-200/80 dark:border-white/[0.07]">Linux / Termux</span>
+            <span class="skill-pill px-3 py-1 rounded-lg text-xs font-medium bg-zinc-100 dark:bg-white/[0.05] text-zinc-800 dark:text-zinc-200 border border-zinc-200/80 dark:border-white/[0.07]">Android Systems</span>
+            <span class="skill-pill px-3 py-1 rounded-lg text-xs font-medium bg-zinc-100 dark:bg-white/[0.05] text-zinc-800 dark:text-zinc-200 border border-zinc-200/80 dark:border-white/[0.07]">Git &amp; GitHub</span>
+            <span class="skill-pill px-3 py-1 rounded-lg text-xs font-medium bg-zinc-100 dark:bg-white/[0.05] text-zinc-800 dark:text-zinc-200 border border-zinc-200/80 dark:border-white/[0.07]">Static Cloud Hosting</span>
+          </div>
+        </div>
+
+        <!-- Category 4 -->
+        <div class="bento-card rounded-2xl p-5 sm:p-6 bg-white dark:bg-surface border border-zinc-200/80 dark:border-white/[0.08]">
+          <h3 class="font-mono text-xs uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-3.5">
+            Open-Source &amp; Tools
+          </h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="skill-pill px-3 py-1 rounded-lg text-xs font-medium bg-zinc-100 dark:bg-white/[0.05] text-zinc-800 dark:text-zinc-200 border border-zinc-200/80 dark:border-white/[0.07]">FOSS Ecosystem</span>
+            <span class="skill-pill px-3 py-1 rounded-lg text-xs font-medium bg-zinc-100 dark:bg-white/[0.05] text-zinc-800 dark:text-zinc-200 border border-zinc-200/80 dark:border-white/[0.07]">Privacy Tools</span>
+            <span class="skill-pill px-3 py-1 rounded-lg text-xs font-medium bg-zinc-100 dark:bg-white/[0.05] text-zinc-800 dark:text-zinc-200 border border-zinc-200/80 dark:border-white/[0.07]">UI Prototyping</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         4. FEATURED PROJECTS (INTERACTIVE BENTO CARDS)
+         =================================================================== -->
+    <section id="projects" class="reveal pt-14 sm:pt-16">
+      <div class="flex items-center justify-between mb-6">
+        <h2 class="font-serif text-3xl sm:text-4xl text-zinc-950 dark:text-white tracking-tight">
+          Featured Projects
+        </h2>
+        <span class="font-mono text-xs uppercase tracking-widest text-zinc-400 dark:text-zinc-500">03 / Work</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- Project 1: Full-width Featured Bento Card -->
+        <article class="bento-card md:col-span-2 group rounded-2xl p-6 sm:p-7 bg-white dark:bg-surface border border-zinc-200/80 dark:border-white/[0.08] hover:border-emerald-500/40 dark:hover:border-emerald-500/40">
+          <div class="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <div class="flex items-center gap-2.5">
+                <h3 class="text-lg sm:text-xl font-semibold text-zinc-950 dark:text-white">
+                  FreemiumForge
+                </h3>
+                <span class="font-mono text-xs px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20">
+                  @FreemiumForge
+                </span>
+              </div>
+              <p class="mt-1 font-mono text-xs text-zinc-500 dark:text-zinc-400">
+                Founder &amp; Curator
+              </p>
+            </div>
+            <a
+              href="https://t.me/FreemiumForge"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="no-print inline-flex items-center gap-1.5 font-mono text-xs text-zinc-500 dark:text-zinc-400 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors"
+            >
+              <span>Visit Channel</span>
+              <svg class="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M7 7h10v10"></path>
+              </svg>
+            </a>
+          </div>
+          <p class="mt-4 text-sm sm:text-base text-zinc-600 dark:text-zinc-300 leading-relaxed max-w-3xl">
+            Curating open-source software, developer tools, AI utilities, and productivity workflows for a growing tech community. Focused on discovering reliable, privacy-respecting alternatives and sharing practical setup guides.
+          </p>
+          <div class="mt-5 flex flex-wrap gap-2">
+            <span class="skill-pill font-mono text-[11px] px-2.5 py-1 rounded-md bg-zinc-100 dark:bg-white/[0.04] text-zinc-600 dark:text-zinc-400">FOSS Curation</span>
+            <span class="skill-pill font-mono text-[11px] px-2.5 py-1 rounded-md bg-zinc-100 dark:bg-white/[0.04] text-zinc-600 dark:text-zinc-400">AI Utilities</span>
+            <span class="skill-pill font-mono text-[11px] px-2.5 py-1 rounded-md bg-zinc-100 dark:bg-white/[0.04] text-zinc-600 dark:text-zinc-400">Community</span>
+          </div>
+        </article>
+
+        <!-- Project 2 -->
+        <article class="bento-card group rounded-2xl p-6 bg-white dark:bg-surface border border-zinc-200/80 dark:border-white/[0.08] hover:border-indigo-500/40 dark:hover:border-indigo-500/40 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-base sm:text-lg font-semibold text-zinc-950 dark:text-white">
+                Telegram Bot &amp; Web Automation
+              </h3>
+              <span class="font-mono text-[11px] text-indigo-600 dark:text-indigo-400">Automation</span>
+            </div>
+            <p class="mt-3 text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+              Built automated Telegram bots and lightweight web apps using modern APIs and mobile-first deployment pipelines to streamline daily tasks and content workflows.
+            </p>
+          </div>
+          <div class="mt-5 flex flex-wrap gap-2">
+            <span class="skill-pill font-mono text-[11px] px-2.5 py-1 rounded-md bg-zinc-100 dark:bg-white/[0.04] text-zinc-600 dark:text-zinc-400">Telegram API</span>
+            <span class="skill-pill font-mono text-[11px] px-2.5 py-1 rounded-md bg-zinc-100 dark:bg-white/[0.04] text-zinc-600 dark:text-zinc-400">JavaScript</span>
+            <span class="skill-pill font-mono text-[11px] px-2.5 py-1 rounded-md bg-zinc-100 dark:bg-white/[0.04] text-zinc-600 dark:text-zinc-400">Static Deploy</span>
+          </div>
+        </article>
+
+        <!-- Project 3 -->
+        <article class="bento-card group rounded-2xl p-6 bg-white dark:bg-surface border border-zinc-200/80 dark:border-white/[0.08] hover:border-emerald-500/40 dark:hover:border-emerald-500/40 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-base sm:text-lg font-semibold text-zinc-950 dark:text-white">
+                Mobile-First Linux &amp; Systems Lab
+              </h3>
+              <span class="font-mono text-[11px] text-emerald-600 dark:text-emerald-400">Systems</span>
+            </div>
+            <p class="mt-3 text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+              Configured local Linux environments, CLI workflows, and remote system administration pipelines for rapid development, scripting, and mobile-first troubleshooting.
+            </p>
+          </div>
+          <div class="mt-5 flex flex-wrap gap-2">
+            <span class="skill-pill font-mono text-[11px] px-2.5 py-1 rounded-md bg-zinc-100 dark:bg-white/[0.04] text-zinc-600 dark:text-zinc-400">Linux / Termux</span>
+            <span class="skill-pill font-mono text-[11px] px-2.5 py-1 rounded-md bg-zinc-100 dark:bg-white/[0.04] text-zinc-600 dark:text-zinc-400">CLI Workflows</span>
+            <span class="skill-pill font-mono text-[11px] px-2.5 py-1 rounded-md bg-zinc-100 dark:bg-white/[0.04] text-zinc-600 dark:text-zinc-400">Git</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         5. EDUCATION & BACKGROUND TIMELINE
+         =================================================================== -->
+    <section id="education" class="reveal pt-14 sm:pt-16">
+      <div class="flex items-center justify-between mb-6">
+        <h2 class="font-serif text-3xl sm:text-4xl text-zinc-950 dark:text-white tracking-tight">
+          Education &amp; Background
+        </h2>
+        <span class="font-mono text-xs uppercase tracking-widest text-zinc-400 dark:text-zinc-500">04 / Timeline</span>
+      </div>
+
+      <div class="relative pl-6 sm:pl-8 border-l border-zinc-200 dark:border-white/[0.1] space-y-6">
+        <!-- Timeline Item 1 -->
+        <div class="relative">
+          <span class="absolute -left-[31px] sm:-left-[39px] top-1.5 h-3 w-3 rounded-full bg-emerald-500 ring-4 ring-alabaster dark:ring-obsidian shadow-[0_0_12px_rgba(16,185,129,0.65)]"></span>
+          <div class="bento-card rounded-2xl p-5 sm:p-6 bg-white dark:bg-surface border border-zinc-200/80 dark:border-white/[0.08]">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-base sm:text-lg font-semibold text-zinc-950 dark:text-white">
+                Software Development &amp; Information Technology
+              </h3>
+              <span class="font-mono text-xs px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20">
+                Ongoing
+              </span>
+            </div>
+            <p class="mt-2.5 text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+              Self-directed &amp; academic focus on full-stack web tools, IT operations, automation engineering, and human-centered interface design.
+            </p>
+          </div>
+        </div>
+
+        <!-- Timeline Item 2 -->
+        <div class="relative">
+          <span class="absolute -left-[31px] sm:-left-[39px] top-1.5 h-3 w-3 rounded-full bg-indigo-500 ring-4 ring-alabaster dark:ring-obsidian shadow-[0_0_12px_rgba(99,102,241,0.55)]"></span>
+          <div class="bento-card rounded-2xl p-5 sm:p-6 bg-white dark:bg-surface border border-zinc-200/80 dark:border-white/[0.08]">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-base sm:text-lg font-semibold text-zinc-950 dark:text-white">
+                Higher Secondary (HSC)
+              </h3>
+              <span class="font-mono text-xs text-zinc-500 dark:text-zinc-400">
+                Completed 2026
+              </span>
+            </div>
+            <p class="mt-1 font-mono text-xs text-zinc-500 dark:text-zinc-400">
+              Kachua Bangabandhu Degree College
+            </p>
+            <p class="mt-2.5 text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+              ICT &amp; General Studies — Built foundational knowledge in information technology, digital systems, and logical problem-solving.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         6. MINIMAL FOOTER
+         =================================================================== -->
+    <footer class="mt-16 sm:mt-20 pt-8 border-t border-zinc-200/80 dark:border-white/[0.08] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-zinc-500 dark:text-zinc-400">
+      <p class="font-mono text-xs">
+        &copy; 2026 Ala Uddin · aladinabi.cv
+      </p>
+
+      <div class="no-print flex items-center gap-5 font-mono text-xs">
+        <a
+          href="https://github.com/aladinxbro"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hover:text-zinc-950 dark:hover:text-white transition-colors"
+        >
+          GitHub
+        </a>
+        <a
+          href="https://t.me/aladinxbro"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hover:text-zinc-950 dark:hover:text-white transition-colors"
+        >
+          Telegram
+        </a>
+        <button
+          type="button"
+          onclick="copyEmailToClipboard()"
+          class="hover:text-zinc-950 dark:hover:text-white transition-colors"
+        >
+          Email
+        </button>
+      </div>
+    </footer>
+  </main>
+
+  <!-- =====================================================================
+       SLEEK FLOATING TOAST NOTIFICATION
+       ===================================================================== -->
+  <div
+    id="toast"
+    role="status"
+    aria-live="polite"
+    class="no-print fixed bottom-6 left-1/2 -translate-x-1/2 translate-y-4 opacity-0 pointer-events-none z-50 flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-zinc-900 text-white dark:bg-white dark:text-zinc-950 shadow-lg border border-white/10 dark:border-zinc-200 text-xs sm:text-sm font-medium"
+  >
+    <svg class="w-4 h-4 text-emerald-400 dark:text-emerald-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+    </svg>
+    <span>Copied <span class="font-mono">contact@aladinabi.cv</span></span>
+  </div>
+
+  <!-- =====================================================================
+       INTERACTIVE SCRIPTS: Theme Toggle, Copy Email Toast, Scroll Reveal
+       ===================================================================== -->
+  <script>
+    (function () {
+      const htmlEl = document.documentElement;
+      const themeToggleBtn = document.getElementById('theme-toggle');
+      const copyEmailBtn = document.getElementById('copy-email-btn');
+      const toastEl = document.getElementById('toast');
+      const EMAIL_ADDRESS = 'contact@aladinabi.cv';
+      let toastTimeout = null;
+
+      // 1. Initialize Theme (Dark Mode Default, respects saved preference)
+      try {
+        const savedTheme = localStorage.getItem('aladinabi-theme');
+        if (savedTheme === 'light') {
+          htmlEl.classList.remove('dark');
+        } else {
+          htmlEl.classList.add('dark');
+        }
+      } catch (err) {
+        htmlEl.classList.add('dark');
+      }
+
+      // 2. Toggle Dark / Light Mode
+      if (themeToggleBtn) {
+        themeToggleBtn.addEventListener('click', () => {
+          const isDark = htmlEl.classList.toggle('dark');
+          try {
+            localStorage.setItem('aladinabi-theme', isDark ? 'dark' : 'light');
+          } catch (err) {
+            // Ignore storage errors in restricted environments
+          }
+        });
+      }
+
+      // 3. Copy Email to Clipboard (iframe-safe using execCommand fallback)
+      window.copyEmailToClipboard = function () {
+        try {
+          const tempInput = document.createElement('textarea');
+          tempInput.value = EMAIL_ADDRESS;
+          tempInput.setAttribute('readonly', '');
+          tempInput.style.position = 'fixed';
+          tempInput.style.opacity = '0';
+          document.body.appendChild(tempInput);
+          tempInput.select();
+          document.execCommand('copy');
+          document.body.removeChild(tempInput);
+          showToast();
+        } catch (err) {
+          showToast();
+        }
+      };
+
+      function showToast() {
+        if (!toastEl) return;
+        clearTimeout(toastTimeout);
+        toastEl.classList.remove('opacity-0', 'translate-y-4');
+        toastEl.classList.add('opacity-100', 'translate-y-0');
+
+        toastTimeout = setTimeout(() => {
+          toastEl.classList.remove('opacity-100', 'translate-y-0');
+          toastEl.classList.add('opacity-0', 'translate-y-4');
+        }, 2600);
+      }
+
+      if (copyEmailBtn) {
+        copyEmailBtn.addEventListener('click', window.copyEmailToClipboard);
+      }
+
+      // 4. Subtle Scroll Reveal Animations
+      const revealEls = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.1, rootMargin: '0px 0px -30px 0px' }
+        );
+
+        revealEls.forEach((el) => observer.observe(el));
+      } else {
+        revealEls.forEach((el) => el.classList.add('visible'));
+      }
+    })();
+  </script>
+</body>
+</html>
