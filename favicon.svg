@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <clipPath id="tile">
+      <rect width="64" height="64" rx="16" />
+    </clipPath>
+    <radialGradient id="aurora-emerald" cx="22%" cy="10%" r="72%">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.54" />
+      <stop offset="48%" stop-color="#14b8a6" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#06080a" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="aurora-teal" cx="84%" cy="88%" r="66%">
+      <stop offset="0%" stop-color="#0ea5e9" stop-opacity="0.34" />
+      <stop offset="55%" stop-color="#10b981" stop-opacity="0.10" />
+      <stop offset="100%" stop-color="#06080a" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="glass-sheen" x1="32" y1="0" x2="32" y2="34" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.22" />
+      <stop offset="48%" stop-color="#ffffff" stop-opacity="0.05" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="top-gleam" x1="12" y1="0" x2="52" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0" />
+      <stop offset="35%" stop-color="#ffffff" stop-opacity="0.68" />
+      <stop offset="65%" stop-color="#a7f3d0" stop-opacity="0.56" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="bevel-stroke" x1="32" y1="1" x2="32" y2="63" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.44" />
+      <stop offset="28%" stop-color="#ffffff" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.07" />
+    </linearGradient>
+    <linearGradient id="letter-grad" x1="30" y1="16" x2="30" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#dce8e4" />
+    </linearGradient>
+    <radialGradient id="dot-halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.48" />
+      <stop offset="55%" stop-color="#10b981" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#10b981" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="dot-grad" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#6ee7b7" />
+      <stop offset="55%" stop-color="#10b981" />
+      <stop offset="100%" stop-color="#059669" />
+    </radialGradient>
+  </defs>
+  <g clip-path="url(#tile)">
+    <rect width="64" height="64" rx="16" fill="#06080a" />
+    <rect width="64" height="64" rx="16" fill="url(#aurora-emerald)" />
+    <rect width="64" height="64" rx="16" fill="url(#aurora-teal)" />
+    <ellipse cx="32" cy="4" rx="34" ry="19" fill="url(#glass-sheen)" />
+    <circle cx="48.5" cy="43.5" r="13" fill="url(#dot-halo)" />
+  </g>
+  <rect x="1.25" y="1.25" width="61.5" height="61.5" rx="14.75" stroke="url(#bevel-stroke)" stroke-width="1.5" />
+  <path d="M14 1.5H50" stroke="url(#top-gleam)" stroke-width="1.25" stroke-linecap="round" />
+  <path d="M27.3 16.5H31.7L43.6 47.5H37.8L35 39.8H24L21.2 47.5H15.4L27.3 16.5ZM25.6 35.2H33.4L29.5 24.3L25.6 35.2Z" fill="url(#letter-grad)" />
+  <circle cx="48.5" cy="43.5" r="4.5" fill="url(#dot-grad)" />
+</svg>
